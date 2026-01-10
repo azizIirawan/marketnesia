@@ -8,6 +8,6 @@ class CartItem {
   CartItem({
     required this.product,
     this.quantity = 1,
-    this.isSelected = false, // ✅ default false agar tidak null
+    this.isSelected = false, 
   });
 }

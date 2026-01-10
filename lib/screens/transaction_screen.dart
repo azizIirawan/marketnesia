@@ -13,7 +13,7 @@ class TransactionScreen extends StatelessWidget {
       symbol: 'Rp ',
       decimalDigits: 0,
     );
-    final dateFormat = DateFormat('dd MMMM yyyy, HH:mm'); // aman tanpa 'id_ID'
+    final dateFormat = DateFormat('dd MMMM yyyy, HH:mm'); 
 
     return Scaffold(
       appBar: AppBar(

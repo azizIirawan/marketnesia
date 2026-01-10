@@ -25,6 +25,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
     Product(id: '4', name: 'Donat Ubi', price: 14000, imageUrl: 'assets/images/donat.png', stock: 20),
     Product(id: '5', name: 'Kopi Gayo', price: 15000, imageUrl: 'assets/images/kopi.png', stock: 50),
     Product(id: '6', name: 'Tenun NTT', price: 80000, imageUrl: 'assets/images/tenun_NTT.png', stock: 50),
+    Product(id: '7', name: 'Keripik Tempe', price: 10000, imageUrl: 'assets/images/tempe.png', stock: 10),
+    Product(id: '8', name: 'Martabak Manis', price: 40000, imageUrl: 'assets/images/martabak.png', stock: 20),
+    Product(id: '9', name: 'Roti', price: 15000, imageUrl: 'assets/images/roti.png', stock: 100),
+    Product(id: '10', name: 'Es Kopi', price: 10000, imageUrl: 'assets/images/es_kopi.png', stock: 10),
+    Product(id: '11', name: 'Sambal Kemasan', price: 10000, imageUrl: 'assets/images/sambel.png', stock: 50),
+    Product(id: '12', name: 'Teh Herbal', price: 10000, imageUrl: 'assets/images/teh.png', stock: 10),
+    Product(id: '13', name: 'Abon', price: 10000, imageUrl: 'assets/images/abon.png', stock: 10),
+    Product(id: '14', name: 'Kue Kering Kacang', price: 10000, imageUrl: 'assets/images/kue_kacang.png', stock: 10),
+
   ];
 
   List<Product> filteredProducts = [];

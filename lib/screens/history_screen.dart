@@ -77,7 +77,7 @@ class HistoryScreen extends StatelessWidget {
                         : '',
                     style: const TextStyle(fontSize: 12, color: Colors.grey),
                   ),
-                  // ❌ Tidak ada onTap → History hanya overview
+              
                 ),
               );
             },

@@ -76,7 +76,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             Text('Stok: ${p.stock}', style: const TextStyle(color: Colors.grey)),
             const SizedBox(height: 20),
 
-            // ================= JUMLAH =================
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -102,12 +101,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             ),
 
             const SizedBox(height: 30),
-
-            // ================= TOMBOL =================
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // BELI SEKARANG
                 ElevatedButton(
                   onPressed: () {
                     Navigator.push(
@@ -128,8 +124,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 ),
 
                 const SizedBox(width: 10),
-
-                // KERANJANG
                 ElevatedButton(
                   onPressed: addToCart,
                   style: ElevatedButton.styleFrom(

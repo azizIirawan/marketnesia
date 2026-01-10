@@ -25,7 +25,6 @@ class ProductCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min, 
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // ================= IMAGE =================
           ClipRRect(
             borderRadius: const BorderRadius.vertical(
               top: Radius.circular(12),
@@ -38,8 +37,6 @@ class ProductCard extends StatelessWidget {
               ),
             ),
           ),
-
-          // ================= CONTENT =================
           Padding(
             padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
             child: Column(
@@ -57,7 +54,6 @@ class ProductCard extends StatelessWidget {
                 ),
 
                 const SizedBox(height: 4),
-
                 Text(
                   priceFormat.format(product.price),
                   style: const TextStyle(
@@ -81,7 +77,7 @@ class ProductCard extends StatelessWidget {
 
                 SizedBox(
                   width: double.infinity,
-                  height: 34, // 🔑 tombol tidak terlalu tinggi
+                  height: 34, 
                   child: ElevatedButton(
                     onPressed: () {
                       Navigator.push(

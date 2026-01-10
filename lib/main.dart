@@ -2,25 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:provider/provider.dart'; // ✅ penting
+import 'package:provider/provider.dart';
+import 'firebase_options.dart'; 
 import 'providers/cart_provider.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/login_screen.dart';
 
-const firebaseConfig = FirebaseOptions(
-  apiKey: "AIzaSyAdk5tgYf1h2GfC9Vf36Bja6lhhqbOJ9lw",
-  authDomain: "marketnesia-86df3.firebaseapp.com",
-  projectId: "marketnesia-86df3",
-  storageBucket: "marketnesia-86df3.appspot.com",
-  messagingSenderId: "425080217826",
-  appId: "1:425080217826:web:a3656d52ed58a888f3febb",
-  measurementId: "G-P5NX11VC03",
-);
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('id_ID', null);
-  await Firebase.initializeApp(options: firebaseConfig);
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  print('✅ Firebase Connected');
+  print('Project ID: ${Firebase.app().options.projectId}');
+  print('App ID: ${Firebase.app().options.appId}');
+  print('API Key: ${Firebase.app().options.apiKey}');
 
   runApp(const MarketnesiaApp());
 }
@@ -32,7 +30,7 @@ class MarketnesiaApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => CartProvider()), // ✅ tidak merah lagi
+        ChangeNotifierProvider(create: (_) => CartProvider()),
       ],
       child: MaterialApp(
         title: 'MARKETNESIA',

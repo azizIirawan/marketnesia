@@ -25,83 +25,124 @@ class ConfirmationScreen extends StatelessWidget {
     final totalPrice = product.price * quantity;
 
     return Scaffold(
+      backgroundColor: Colors.grey.shade100,
       appBar: AppBar(
-        title: const Text("Konfirmasi Pembayaran", style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text("Konfirmasi Pembayaran",
+            style: TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
-        backgroundColor: Colors.green,
+        backgroundColor: Colors.green.shade700,
+        elevation: 0,
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Card(
-              elevation: 3,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text("ALAMAT:", style: TextStyle(fontWeight: FontWeight.bold)),
-                    Text(address),
-                    const SizedBox(height: 12),
-                    const Text("METODE PEMBAYARAN:", style: TextStyle(fontWeight: FontWeight.bold)),
-                    Text(paymentMethod + (bank != null ? " - $bank" : "")),
-                    const SizedBox(height: 12),
-                    const Text("TOTAL:", style: TextStyle(fontWeight: FontWeight.bold)),
-                    Text("Rp $totalPrice", style: const TextStyle(color: Colors.green)),
-                  ],
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 700),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(32),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Card(
+                  elevation: 6,
+                  shadowColor: Colors.green.shade200,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20)),
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _infoRow(Icons.location_on, "Alamat", address),
+                        const Divider(height: 28),
+                        _infoRow(Icons.payment, "Metode Pembayaran",
+                            paymentMethod + (bank != null ? " - $bank" : "")),
+                        const Divider(height: 28),
+                        _infoRow(Icons.attach_money, "Total",
+                            "Rp $totalPrice", highlight: true),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
-            ),
-            const Spacer(),
-            SizedBox(
-              width: 200,
-              child: ElevatedButton(
-                onPressed: () async {
-                  final user = FirebaseAuth.instance.currentUser;
-                  if (user == null) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text("Anda belum login")),
+                const SizedBox(height: 40),
+                ElevatedButton.icon(
+                  onPressed: () async {
+                    final user = FirebaseAuth.instance.currentUser;
+                    if (user == null) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text("Anda belum login")),
+                      );
+                      return;
+                    }
+
+                    await FirebaseFirestore.instance
+                        .collection('transactions')
+                        .add({
+                      'userId': user.uid,
+                      'items': [
+                        {
+                          'name': product.name,
+                          'quantity': quantity,
+                          'price': product.price,
+                        }
+                      ],
+                      'total': totalPrice,
+                      'paymentMethod': paymentMethod,
+                      'bank': bank,
+                      'address': address,
+                      'status': 'Menunggu Pembayaran',
+                      'timestamp': Timestamp.now(),
+                    });
+
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                          builder: (_) => const SuccessScreen()),
                     );
-                    return;
-                  }
-
-                  // ✅ Simpan transaksi ke Firestore
-                  await FirebaseFirestore.instance.collection('transactions').add({
-                    'userId': user.uid,
-                    'items': [
-                      {
-                        'name': product.name,
-                        'quantity': quantity,
-                        'price': product.price,
-                      }
-                    ],
-                    'total': totalPrice,
-                    'paymentMethod': paymentMethod,
-                    'bank': bank,
-                    'address': address,
-                    'status': 'Menunggu Pembayaran',
-                    'timestamp': Timestamp.now(),
-                  });
-
-                  // ✅ Arahkan ke halaman sukses
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(builder: (_) => const SuccessScreen()),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.green,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  },
+                  icon: const Icon(Icons.check_circle_outline),
+                  label: const Text("Konfirmasi Pembayaran",
+                      style: TextStyle(fontSize: 18)),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.green.shade700,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12)),
+                  ),
                 ),
-                child: const Text("Konfirmasi", style: TextStyle(fontSize: 16)),
-              ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
+    );
+  }
+
+  Widget _infoRow(IconData icon, String title, String value,
+      {bool highlight = false}) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, color: Colors.green.shade700),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title,
+                  style: const TextStyle(
+                      fontWeight: FontWeight.bold, fontSize: 16)),
+              const SizedBox(height: 4),
+              Text(
+                value,
+                style: TextStyle(
+                  fontSize: 15,
+                  color: highlight ? Colors.green.shade700 : Colors.black87,
+                  fontWeight: highlight ? FontWeight.bold : FontWeight.normal,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

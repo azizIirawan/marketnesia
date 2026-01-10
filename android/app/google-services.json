@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "425080217826",
-    "project_id": "marketnesia-86df3",
-    "storage_bucket": "marketnesia-86df3.firebasestorage.app"
+    "project_number": "234398723287",
+    "project_id": "marketnesiaa",
+    "storage_bucket": "marketnesiaa.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:425080217826:android:8ad04ccf60abd144f3febb",
+        "mobilesdk_app_id": "1:234398723287:android:e757011d4f6c91c379d492",
         "android_client_info": {
           "package_name": "com.example.marketnesia_app"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAIMQS-M-IpOzCWWHeMXP_CGcoKxq1_xf8"
+          "current_key": "AIzaSyDzmPrtTmvWIuNx_cNxXqSzFaeanq_uoWU"
         }
       ],
       "services": {

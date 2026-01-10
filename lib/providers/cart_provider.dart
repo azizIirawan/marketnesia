@@ -17,7 +17,7 @@ class CartProvider extends ChangeNotifier {
       _items.add(CartItem(
         product: product,
         quantity: quantity,
-        isSelected: false, // ✅ pastikan default false
+        isSelected: false, 
       ));
     }
     notifyListeners();
@@ -33,7 +33,6 @@ class CartProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // ✅ toggle pilihan produk
   void toggleSelection(CartItem item, bool selected) {
     final index = _items.indexOf(item);
     if (index >= 0) {
@@ -42,7 +41,6 @@ class CartProvider extends ChangeNotifier {
     }
   }
 
-  // ✅ ambil hanya produk yang dipilih
   List<CartItem> get selectedItems =>
       _items.where((i) => i.isSelected).toList();
 }

@@ -113,8 +113,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
 
             const SizedBox(height: 16),
-
-            // Panel informasi user
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Column(
@@ -136,7 +134,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     icon: Icons.phone,
                     label: "Phone number",
                     value: phoneNumber ?? "-",
-                    onEdit: _editPhone, // ✅ sekarang bisa edit nomor telepon
+                    onEdit: _editPhone, 
                   ),
                 ],
               ),
@@ -185,7 +183,7 @@ class _InfoRow extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
       decoration: BoxDecoration(
-        color: const Color(0xFFF5E9DA), // krem
+        color: const Color(0xFFF5E9DA), 
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
